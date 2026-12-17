@@ -1,0 +1,16 @@
+{
+  "name": "architect-skill",
+  "displayName": "Dual-Brain Architect (/architect)",
+  "version": "1.0.0",
+  "description": "High-stakes practitioner-persona engineering skill for system design, production coding, and AI agent debugging. Enforces Execute-Before-Deliver verification, zero-compromise end-state engineering, and graceful optional A-Lang Z3 formal offloading.",
+  "author": {
+    "name": "Lin830326",
+    "url": "https://github.com/Lin830326"
+  },
+  "repository": "https://github.com/Lin830326/architect-skill",
+  "suggestedPrompts": [
+    "/architect Design a multi-level procurement approval and auto-payout backend with bank timeout reconciliation and zero double-disbursement",
+    "/architect Implement a production Python 3.12 ResilientAsyncClient with singleflight, jittered retry, generation-fenced circuit breaker, and per-call timeout",
+    "/architect Debug this ERP AI Agent incident trace, harden deterministic guardrails, and build a CI regression eval gate"
+  ]
+}

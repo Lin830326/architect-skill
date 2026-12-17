@@ -1,0 +1,11 @@
+{
+  "name": "architect-skill",
+  "version": "1.0.0",
+  "description": "High-stakes practitioner-persona engineering skill (/architect) for system design, production coding, and AI agent debugging with Execute-Before-Deliver verification and optional A-Lang Z3 formal offloading.",
+  "author": {
+    "name": "Lin830326",
+    "url": "https://github.com/Lin830326"
+  },
+  "repository": "https://github.com/Lin830326/architect-skill",
+  "skills": "./skills"
+}

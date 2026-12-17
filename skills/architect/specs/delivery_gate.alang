@@ -1,0 +1,66 @@
+(module "architect_delivery_gate")
+
+; 1. 程式碼交付硬紅線（Execute-Before-Deliver，防只寫不跑活鎖與佔位符）
+(rule code_delivery_gate
+  (inputs
+    (has_exec_env bool)
+    (tests_executed bool)
+    (tests_passed bool)
+    (placeholder_count (int 0 1000))
+    (boundary_guards_checked bool))
+  (require (implies has_exec_env tests_executed) "E_MUST_RUN_TESTS"
+    (note "有執行環境時，程式碼與自測必須實際執行後才可交付"))
+  (require (implies tests_executed tests_passed) "E_TESTS_NOT_PASSED"
+    (note "已執行之自測或單元測試必須 100% 通過"))
+  (require (= placeholder_count 0) "E_PLACEHOLDER_FORBIDDEN"
+    (note "禁止 TODO 或佔位符敷衍"))
+  (require boundary_guards_checked "E_BOUNDARY_UNCHECKED"
+    (note "須確認數值/取消/超時/資源釋放等邊界防線")))
+
+; 2. 系統設計聯審硬紅線（資安 / DBA / 財控 / SRE 不可妥協不變量）
+(rule sys_design_gate
+  (inputs
+    (has_db_unique_guard bool)
+    (has_fixed_lock_order bool)
+    (no_ext_io_in_tx bool)
+    (timeout_treated_as_unknown bool))
+  (require has_db_unique_guard "E_MISSING_DB_UNIQUE_GUARD"
+    (note "核心防重必須由資料庫唯一約束兜底，不可僅依賴快取鎖"))
+  (require has_fixed_lock_order "E_MISSING_LOCK_ORDER"
+    (note "多表併發寫入必須定義固定加鎖順序防死鎖"))
+  (require no_ext_io_in_tx "E_EXT_IO_IN_DB_TX"
+    (note "嚴禁在資料庫交易開啟期間呼叫外部 API"))
+  (require timeout_treated_as_unknown "E_BLIND_RETRY_ON_TIMEOUT"
+    (note "外部資金/寫入超時須轉未知態走查單對帳，嚴禁換單盲重試")))
+
+; 3. AI Agent 副作用前置驗證規則（確定性後端狀態機保底）
+(rule agent_mutation_precheck
+  (inputs
+    (state_cancellable bool)
+    (version_matched bool)
+    (schema_strict bool))
+  (require state_cancellable "E_STATE_NOT_CANCELLABLE"
+    (note "不可取消狀態（如 PACKING/SHIPPED）由確定性規則攔截"))
+  (require version_matched "E_TOCTOU_VERSION_MISMATCH"
+    (note "須通過樂觀鎖 expected_version 校驗防 TOCTOU"))
+  (require schema_strict "E_SCHEMA_NOT_STRICT"
+    (note "Tool Input 須啟用嚴格校驗並封殺未授權額外參數")))
+
+; 4. AI Agent 副作用不可自簽狀態機（常規寫入須過 verifier；破窗操作須過 human 雙簽）
+(flow agent_mutation_gate
+  (states idle inspected verified_normal cancelled_normal breakglass_pending breakglass_done blocked)
+  (start idle)
+  (ends cancelled_normal breakglass_done blocked)
+  (gates
+    (verifier_check verifier)
+    (human_breakglass human))
+  (effects normal_mutate breakglass_mutate)
+  (require_gate normal_mutate verifier_check)
+  (require_rule normal_mutate agent_mutation_precheck)
+  (require_gate breakglass_mutate human_breakglass)
+  (edge idle inspected (action "inspect_projected_state"))
+  (edge inspected blocked (action "deny_by_policy"))
+  (edge inspected verified_normal (action "verify_preconditions") (requires_rule agent_mutation_precheck) (passes verifier_check))
+  (edge verified_normal cancelled_normal (action "commit_normal_mutation") (effects normal_mutate))
+  (edge inspected breakglass_pending (action "request_breakglass_ticket"))
+  (edge breakglass_pending breakglass_done (action "execute_breakglass") (passes human_breakglass) (effects breakglass_mutate)))
