@@ -6,6 +6,8 @@
 
 <p><a href="../../README.md">English</a> | <b>繁體中文</b></p>
 
+<p><code>10/10 vs 6/10</code> 盲測高併發通過率 · <code>1.7×</code> 測試覆蓋率（75 vs 43 pytest） · 可選 A-Lang Z3 卸載減少 <code>757</code> 行手寫碼</p>
+
 </div>
 
 ---

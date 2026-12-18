@@ -13,6 +13,7 @@
 </div>
 
 <p>
+  <a href="https://github.com/Lin830326/architect-skill/releases"><img src="https://img.shields.io/github/v/release/Lin830326/architect-skill?label=Release&color=0b7285" alt="Latest Release"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue" alt="License: Apache-2.0"/></a>
   <a href="LICENSE-MIT"><img src="https://img.shields.io/badge/License-MIT-green" alt="License: MIT"/></a>
   <a href="skills/architect/SKILL.md"><img src="https://img.shields.io/badge/Deps-Zero%20Required-0b7285" alt="Zero Required Dependencies"/></a>
@@ -21,6 +22,8 @@
 
 <p><b>Stop telling your AI "You are a world-class expert."</b><br/>
 Flip the persona onto <b>yourself</b> as a hands-on Tech Lead facing tomorrow's Security, DBA, Audit, SRE, and concurrency Code Review panel — pair it with zero-compromise end-state resources, mandatory <b>Execute-Before-Deliver</b> self-testing, and optional <a href="https://github.com/Lin830326/alang"><b>A-Lang Ω</b></a> Z3 formal offloading.</p>
+
+<p><code>10/10 vs 6/10</code> blind concurrency pass rate · <code>1.7×</code> test coverage (75 vs 43 pytest) · <code>-757</code> hand-written LOC with Z3 offloading</p>
 
 </div>
 
