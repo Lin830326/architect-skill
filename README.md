@@ -163,6 +163,16 @@ architect-skill/
 
 ---
 
+## Ecosystem
+
+Part of the **A-Lang Ω** deterministic AI engineering toolchain led by **[State-Loop](https://github.com/Lin830326/state-loop)**:
+
+- **[State-Loop](https://github.com/Lin830326/state-loop)** — Flagship zero-dependency Node.js >= 24 `State over Action` + `Dual-Loop` governance kernel (`0.0% ASR`, `0-token` crystallization, `1s` rollback).
+- **[A-Lang Ω](https://github.com/Lin830326/alang)** — Optional formal Z3 policy compiler proving [`delivery_gate.alang`](skills/architect/specs/delivery_gate.alang).
+- **[ui-geometry-audit](https://github.com/Lin830326/ui-geometry-audit)** — Zero-dependency headless Chrome/Edge DOM geometry & causal functional auditor for frontend deliverables.
+
+---
+
 ## License
 
 Dual-licensed under the **[Apache License, Version 2.0](LICENSE)** or the **[MIT License](LICENSE-MIT)**, at your option. See [NOTICE](NOTICE) for details.
